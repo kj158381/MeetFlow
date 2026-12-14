@@ -33,6 +33,11 @@ def create_app():
         PERMANENT_SESSION_LIFETIME=Config.PERMANENT_SESSION_LIFETIME,
         SQLALCHEMY_DATABASE_URI=Config.SQLALCHEMY_DATABASE_URI,
         SQLALCHEMY_TRACK_MODIFICATIONS=False,
+        SQLALCHEMY_ENGINE_OPTIONS={
+            "pool_pre_ping": True,
+            "pool_recycle": 300,
+            "pool_timeout": 30,
+        },
     )
     os.makedirs(os.path.dirname(Config.DATABASE), exist_ok=True)
     os.makedirs(Config.UPLOAD_FOLDER, exist_ok=True)
