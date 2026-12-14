@@ -242,6 +242,10 @@ def mymemory_translate(text, target_lang, source_lang="en"):
 
 def _register_routes(app):
 
+    @app.route("/health", methods=["GET"])
+    def health():
+        return jsonify({"status": "ok"}), 200
+
     # ─── AUTH ─────────────────────────────────────────────────────────────────
 
     @app.route("/")
