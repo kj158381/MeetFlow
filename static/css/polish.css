@@ -557,3 +557,30 @@ aside.flex.flex-col.shrink-0>div:first-child{padding:14px!important;border-botto
  .side-panel{min-height:300px}
 }
 @media(prefers-reduced-motion:reduce){#localTile,#remoteTile,.ctrl{transition:none!important}}
+
+
+/* Appearance preferences: compact sidebar + consistent light/dark/system theme */
+aside.sidebar-compact { width:76px !important; min-width:76px !important; }
+aside.sidebar-compact > div:first-child { justify-content:center !important; padding:14px 8px !important; }
+aside.sidebar-compact .sidebar-logo-text,
+aside.sidebar-compact .sidebar-section-label,
+aside.sidebar-compact nav > a.nav-link:not(.new-meeting-btn) { font-size:0 !important; }
+aside.sidebar-compact .sidebar-logo-text { display:none !important; }
+aside.sidebar-compact nav { padding:12px 8px !important; }
+aside.sidebar-compact .nav-link { justify-content:center !important; gap:0 !important; padding:11px 8px !important; }
+aside.sidebar-compact .nav-link .msymbol { font-size:23px !important; }
+aside.sidebar-compact .new-meeting-btn { gap:0 !important; padding:12px 8px !important; font-size:0 !important; }
+aside.sidebar-compact .new-meeting-btn .msymbol { font-size:23px !important; }
+aside.sidebar-compact > div:last-child { padding:10px 7px !important; }
+aside.sidebar-compact > div:last-child > div:first-child { justify-content:center !important; }
+aside.sidebar-compact > div:last-child > div:first-child > span { display:none !important; }
+aside.sidebar-compact > div:last-child > div:last-child { justify-content:center !important; padding:8px 4px !important; gap:0 !important; }
+aside.sidebar-compact > div:last-child > div:last-child > .flex-1,
+aside.sidebar-compact > div:last-child > div:last-child > button { display:none !important; }
+aside.sidebar-compact > div:last-child > div:last-child > img,
+aside.sidebar-compact > div:last-child > div:last-child > div:first-child { display:none !important; }
+html.dark body { background-color:#0d1422 !important; color:#e8edf7; }
+html:not(.dark) body { color:#172033; }
+@media(max-width:767px) {
+  aside.sidebar-compact { width:64px !important; min-width:64px !important; }
+}
