@@ -141,3 +141,86 @@ html.dark #calGrid > *, html.dark #weekGrid > * { border-color: rgba(255,255,255
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* ── MeetFlow notification centre refresh ───────────────────── */
+#notif-overlay {
+  background: rgba(15, 23, 42, .22) !important;
+  backdrop-filter: blur(2px);
+}
+#notif-panel {
+  left: auto !important;
+  right: 24px !important;
+  top: 76px !important;
+  bottom: auto !important;
+  width: min(410px, calc(100vw - 28px)) !important;
+  max-height: min(650px, calc(100vh - 100px)) !important;
+  border: 1px solid #e6eaf2 !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+  box-shadow: 0 24px 70px rgba(20, 31, 56, .20), 0 4px 14px rgba(20,31,56,.06) !important;
+  animation: notifDrawerIn .22s cubic-bezier(.2,.8,.2,1) !important;
+}
+@keyframes notifDrawerIn {
+  from { opacity: 0; transform: translateY(-8px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+#notif-panel > div:first-of-type {
+  padding: 18px 20px !important;
+  border-bottom: 1px solid #edf0f5 !important;
+  background: linear-gradient(180deg,#fff 0%,#fbfcff 100%);
+}
+#notif-header-title { font-size: 1rem !important; letter-spacing: -.025em; }
+#notif-unread-badge {
+  min-width: 21px; text-align: center; padding: 3px 7px !important;
+  background: #eef2ff !important; color: #4f63df !important;
+}
+#notif-panel .mark-all-btn {
+  padding: 7px 10px !important; border-radius: 9px !important;
+  background: #f1f4ff !important; color: #4f63df !important;
+  transition: background .18s, transform .18s;
+}
+#notif-panel .mark-all-btn:hover { background: #e6ebff !important; transform: translateY(-1px); }
+#notif-panel .nf-item {
+  position: relative; align-items: flex-start; gap: 12px !important;
+  padding: 15px 18px !important; border-bottom: 1px solid #f0f2f7 !important;
+  background: #fff !important;
+}
+#notif-panel .nf-item:hover { background: #f8f9ff !important; }
+#notif-panel .nf-item.unread {
+  background: linear-gradient(90deg,#f1f4ff 0%,#fff 88%) !important;
+}
+#notif-panel .nf-item.unread:before {
+  content: ""; position: absolute; left: 0; top: 12px; bottom: 12px;
+  width: 3px; border-radius: 0 4px 4px 0; background: #5b70ed;
+}
+#notif-panel .nf-icon {
+  width: 42px !important; height: 42px !important; border-radius: 13px !important;
+  font-size: 20px !important; box-shadow: inset 0 0 0 1px rgba(30,50,90,.035);
+}
+#notif-panel .nf-title { font-size: .84rem !important; font-weight: 700 !important; color: #1b2740 !important; margin: 1px 0 4px !important; }
+#notif-panel .nf-sub { font-size: .77rem !important; line-height: 1.5 !important; color: #758198 !important; }
+#notif-panel .nf-time { display: inline-flex; margin-top: 7px !important; font-size: .68rem !important; color: #9aa4b6 !important; }
+#notif-panel .nf-unread-dot { width: 8px !important; height: 8px !important; margin: 5px 2px 0 0 !important; box-shadow: 0 0 0 3px rgba(79,109,245,.10); }
+#notif-perm-bar { padding: 12px 16px !important; }
+#notif-list { max-height: none !important; overscroll-behavior: contain; }
+html.dark #notif-panel {
+  background: #121c2d !important; border-color: rgba(255,255,255,.10) !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.45) !important;
+}
+html.dark #notif-panel > div:first-of-type { background: #152137 !important; border-color: rgba(255,255,255,.08) !important; }
+html.dark #notif-panel .nf-item { background: #121c2d !important; border-color: rgba(255,255,255,.07) !important; }
+html.dark #notif-panel .nf-item:hover { background: #192840 !important; }
+html.dark #notif-panel .nf-item.unread { background: linear-gradient(90deg,rgba(91,112,237,.16),#121c2d 88%) !important; }
+html.dark #notif-panel .nf-title { color: #edf2ff !important; }
+html.dark #notif-panel .nf-sub { color: #9aa9c0 !important; }
+html.dark #notif-panel .nf-time { color: #71829c !important; }
+html.dark #notif-panel .mark-all-btn { background: rgba(91,112,237,.16) !important; color: #aab8ff !important; }
+html.dark #notif-unread-badge { background: rgba(91,112,237,.2) !important; color: #b9c4ff !important; }
+@media (max-width: 560px) {
+  #notif-panel {
+    top: 66px !important; right: 10px !important; width: calc(100vw - 20px) !important;
+    max-height: calc(100vh - 80px) !important; border-radius: 17px !important;
+  }
+  #notif-panel .nf-item { padding: 13px 14px !important; }
+}
