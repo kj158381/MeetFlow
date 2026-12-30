@@ -161,14 +161,23 @@
 const meetingsData = {{ meetings | tojson if meetings else '[]' }};
 
 async function syncCalendar() {
+  const button = document.querySelector('[onclick="syncCalendar()"]');
+  if (button) button.disabled = true;
   try {
     const res = await fetch('/api/calendar/sync', {method:'POST'});
     const data = await res.json();
+    if (!res.ok || !data.success) throw new Error(data.error || 'Calendar sync failed');
+    await loadCalendarEvents();
     const msg = document.getElementById('syncMsg');
     document.getElementById('syncMsgText').textContent = data.message;
     msg.classList.remove('hidden');
-    setTimeout(() => msg.classList.add('hidden'), 3500);
-  } catch(e) { alert('Sync failed'); }
+    setTimeout(() => msg.classList.add('hidden'), 5000);
+  } catch(e) {
+    const msg = document.getElementById('syncMsg');
+    document.getElementById('syncMsgText').textContent = e.message || 'Calendar sync failed';
+    msg.classList.remove('hidden');
+    setTimeout(() => msg.classList.add('hidden'), 5000);
+  } finally { if (button) button.disabled = false; }
 }
 
 const CalApp = {
@@ -216,7 +225,7 @@ const CalApp = {
       html+=`<div class="border-b border-r border-slate-100 p-2 min-h-24 ${!isCurrent?'bg-slate-50/50':'hover:bg-slate-50/50'} transition-colors cursor-pointer" onclick="handleDayClick('${dateStr}')">
         <span class="text-sm font-semibold ${isToday?'size-7 bg-primary text-white rounded-full flex items-center justify-center':'text-'+(!isCurrent?'slate-400':'slate-700')}">${dayNum}</span>
         <div class="mt-1 space-y-0.5">
-          ${dayMeetings.slice(0,3).map(m=>`<a href="/meeting/${m.id}/live" onclick="event.stopPropagation()" class="block text-xs px-2 py-0.5 rounded-md font-medium truncate hover:opacity-80" style="background:rgba(19,91,236,.12);color:#135bec">${m.title}</a>`).join('')}
+          ${dayMeetings.slice(0,3).map(m=>m.meeting_id?`<a href="/meeting/${m.meeting_id}/live" onclick="event.stopPropagation()" class="block text-xs px-2 py-0.5 rounded-md font-medium truncate hover:opacity-80" style="background:rgba(19,91,236,.12);color:#135bec">${m.title}</a>`:`<div class="block text-xs px-2 py-0.5 rounded-md font-medium truncate" title="Google Calendar event" style="background:rgba(139,156,248,.16);color:#6475d8">${m.title}</div>`).join('')}
           ${dayMeetings.length>3?`<p class="text-xs text-slate-400 px-2">+${dayMeetings.length-3} more</p>`:''}
         </div>
       </div>`;
@@ -252,6 +261,19 @@ function handleDayClick(dateStr){
   if(confirm(`Schedule a meeting on ${dateStr}?`)) window.location.href='/meeting/new';
 }
 
-document.addEventListener('DOMContentLoaded', ()=>CalApp.init());
+async function loadCalendarEvents() {
+  try {
+    const response = await fetch('/api/calendar/events', {headers:{'Accept':'application/json'}});
+    if (!response.ok) return;
+    const events = await response.json();
+    meetingsData.splice(0, meetingsData.length, ...events.map(event => ({
+      id: event.id, meeting_id: event.meeting_id, title: event.title,
+      scheduled_at: event.start_time, end_time: event.end_time,
+      status: event.meeting_id ? 'scheduled' : 'external', color: event.color
+    })));
+    CalApp.render();
+  } catch (error) { console.warn('Could not load calendar events:', error); }
+}
+document.addEventListener('DOMContentLoaded', async () => { CalApp.init(); await loadCalendarEvents(); });
 </script>
 {% endblock %}

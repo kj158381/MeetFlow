@@ -716,18 +716,90 @@ def _register_routes(app):
     @app.route("/api/calendar/sync", methods=["POST"])
     @api_login_required
     def api_calendar_sync():
-        user = current_user(); synced = 0
-        for m in Meeting.query.filter_by(user_id=user["id"]).all():
-            if CalendarEvent.query.filter_by(meeting_id=m.id).first(): continue
-            try:
-                end = datetime.fromisoformat(m.scheduled_at) + timedelta(minutes=m.duration_minutes)
-                db.session.add(CalendarEvent(id=str(uuid.uuid4()), user_id=user["id"],
-                    meeting_id=m.id, title=m.title, start_time=m.scheduled_at, end_time=end.isoformat()))
-                synced += 1
-            except Exception: pass
-        db.session.commit()
-        return jsonify({"success": True, "synced": synced, "message": f"{synced} event(s) synced."})
+        """Sync owned MeetFlow meetings and import events from the user's Google Calendar."""
+        user = current_user()
+        local_synced = 0
+        google_synced = 0
 
+        # Ensure every MeetFlow meeting has a corresponding local calendar event.
+        for meeting in Meeting.query.filter_by(user_id=user["id"]).all():
+            existing = CalendarEvent.query.filter_by(
+                meeting_id=meeting.id, user_id=user["id"]
+            ).first()
+            if existing:
+                continue
+            try:
+                start_time = datetime.fromisoformat(meeting.scheduled_at)
+                end_time = start_time + timedelta(minutes=meeting.duration_minutes or 60)
+                db.session.add(CalendarEvent(
+                    id=str(uuid.uuid4()), user_id=user["id"], meeting_id=meeting.id,
+                    title=meeting.title, start_time=meeting.scheduled_at,
+                    end_time=end_time.isoformat(), color="#526df5"
+                ))
+                local_synced += 1
+            except (TypeError, ValueError):
+                logger.warning("Skipped calendar sync for meeting %s with invalid date", meeting.id)
+
+        google_status = "not_connected"
+        access_token = refresh_google_access_token()
+        if access_token:
+            try:
+                status_code, google_events = fetch_google_calendar_events(access_token, max_results=100)
+                if status_code == 200:
+                    google_status = "connected"
+                    for event in google_events:
+                        external_id = event.get("id")
+                        start_time = event.get("start")
+                        if not external_id or not start_time:
+                            continue
+                        # Stable per-user IDs avoid a schema migration and prevent cross-account collisions.
+                        local_id = str(uuid.uuid5(
+                            uuid.NAMESPACE_URL, f"meetflow:gcal:{user['id']}:{external_id}"
+                        ))
+                        calendar_event = CalendarEvent.query.filter_by(
+                            id=local_id, user_id=user["id"]
+                        ).first()
+                        if not calendar_event:
+                            calendar_event = CalendarEvent(
+                                id=local_id, user_id=user["id"], meeting_id=None
+                            )
+                            db.session.add(calendar_event)
+                        calendar_event.title = (event.get("title") or "Google Calendar event")[:255]
+                        calendar_event.start_time = start_time[:32]
+                        calendar_event.end_time = (event.get("end") or start_time)[:32]
+                        calendar_event.all_day = 0 if "T" in start_time else 1
+                        calendar_event.color = "#8b9cf8"
+                        calendar_event.synced_at = datetime.utcnow()
+                        google_synced += 1
+                elif status_code in (401, 403):
+                    google_status = "reconnect_required"
+                    logger.warning("Google Calendar sync needs reconnection (HTTP %s)", status_code)
+                else:
+                    google_status = "temporarily_unavailable"
+                    logger.warning("Google Calendar sync returned HTTP %s", status_code)
+            except requests.RequestException:
+                google_status = "temporarily_unavailable"
+                logger.exception("Google Calendar sync request failed")
+            except Exception:
+                google_status = "temporarily_unavailable"
+                logger.exception("Google Calendar sync failed")
+
+        db.session.commit()
+        total_synced = local_synced + google_synced
+        message = f"{total_synced} event(s) synced."
+        if google_status == "reconnect_required":
+            message += " Reconnect Google Calendar to restore access."
+        elif google_status == "temporarily_unavailable":
+            message += " Google Calendar could not be reached; your MeetFlow events were kept."
+        return jsonify({
+            "success": True,
+            "synced": total_synced,
+            "local_synced": local_synced,
+            "google_synced": google_synced,
+            "google_status": google_status,
+            "message": message,
+        })
+ 
     # ─── MEETINGS API ──────────────────────────────────────────────────────────
 
     @app.route("/api/meetings")

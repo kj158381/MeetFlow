@@ -1,0 +1,143 @@
+/* MeetFlow visual refresh — additive overrides, preserving existing templates and workflows. */
+:root {
+  --mf-brand: #4f6df5;
+  --mf-brand-strong: #3d57df;
+  --mf-ink: #182238;
+  --mf-muted: #68758c;
+  --mf-line: #e7ebf3;
+  --mf-canvas: #f6f8fc;
+  --mf-card: #ffffff;
+  --mf-radius: 18px;
+  --mf-shadow: 0 8px 28px rgba(25, 42, 80, .055);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--mf-canvas) !important; color: var(--mf-ink); font-family: "DM Sans", sans-serif; }
+body, button, input, textarea, select { font-family: "DM Sans", sans-serif; }
+h1, h2, h3, h4, .font-display { font-family: "Plus Jakarta Sans", sans-serif; letter-spacing: -.025em; }
+::selection { background: rgba(79,109,245,.18); }
+:focus-visible { outline: 3px solid rgba(79,109,245,.35); outline-offset: 2px; }
+
+/* App frame and navigation */
+body > div.flex.h-screen { background: var(--mf-canvas); }
+aside.w-60 {
+  width: 258px !important; min-width: 258px; padding: 10px 9px 9px;
+  background: #fff !important; border-right: 1px solid var(--mf-line) !important;
+  box-shadow: 5px 0 24px rgba(29,45,80,.025);
+}
+aside.w-60 > div:first-child { padding: 17px 14px !important; border: 0 !important; }
+.sidebar-logo-text { font-size: 1.02rem !important; letter-spacing: -.04em !important; }
+aside nav { padding: 12px 7px !important; }
+.sidebar-section-label { color: #9aa5b8 !important; letter-spacing: .13em; padding: 10px 11px 7px; }
+.nav-link {
+  min-height: 43px; padding: 10px 12px !important; border-radius: 12px !important;
+  color: #68758c !important; font-weight: 600 !important; gap: 12px !important;
+  transition: background .18s ease, color .18s ease, transform .18s ease !important;
+}
+.nav-link:hover { background: #f3f5ff !important; color: var(--mf-brand) !important; transform: translateX(2px); }
+.nav-link.active { color: var(--mf-brand) !important; background: #eef1ff !important; box-shadow: inset 3px 0 0 var(--mf-brand); }
+.nav-link .msymbol { font-size: 20px !important; }
+.new-meeting-btn { min-height: 46px; border-radius: 13px !important; background: linear-gradient(135deg,#607bff,#405ce7) !important; box-shadow: 0 8px 18px rgba(79,109,245,.22) !important; }
+.new-meeting-btn:hover { background: linear-gradient(135deg,#526ef2,#354fd2) !important; transform: translateY(-2px); }
+aside > div:last-child { border-color: var(--mf-line) !important; }
+aside > div:last-child > div:last-child { background: #f6f7fb !important; border: 1px solid #edf0f6; border-radius: 14px !important; padding: 10px !important; }
+
+/* Content surfaces, page headers and cards */
+main { background: var(--mf-canvas); }
+main .sticky.top-0 {
+  background: rgba(255,255,255,.88) !important; backdrop-filter: blur(16px);
+  border-color: var(--mf-line) !important; padding: 19px 30px !important;
+}
+main .sticky.top-0 h1 { color: var(--mf-ink) !important; font-size: 1.28rem !important; font-weight: 800; }
+main .sticky.top-0 p { color: var(--mf-muted) !important; }
+main .p-8.space-y-8 { padding: 30px !important; }
+main .bg-white.rounded-2xl.border,
+main .bg-white.rounded-xl.border,
+main .card, main .stat-card {
+  border: 1px solid var(--mf-line) !important; border-radius: var(--mf-radius) !important;
+  box-shadow: var(--mf-shadow); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+main .bg-white.rounded-2xl.border:hover,
+main .bg-white.rounded-xl.border:hover,
+main .stat-card:hover { box-shadow: 0 14px 34px rgba(25,42,80,.09); border-color: #dce2f2 !important; }
+main .stat-card-value { letter-spacing: -.045em; }
+main .grid.grid-cols-2.lg\:grid-cols-4 > div { min-height: 142px; }
+main h2 { color: var(--mf-ink); font-weight: 750; }
+main .text-slate-900 { color: var(--mf-ink) !important; }
+main .text-slate-500, main .text-slate-400 { color: var(--mf-muted) !important; }
+
+/* Buttons and controls */
+main a.bg-primary, main button.bg-primary, main .bg-primary.text-white {
+  background: linear-gradient(135deg,#607bff,#405ce7) !important;
+  border: 0; box-shadow: 0 6px 16px rgba(79,109,245,.2);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+main a.bg-primary:hover, main button.bg-primary:hover { filter: brightness(.97); transform: translateY(-1px); box-shadow: 0 9px 22px rgba(79,109,245,.25); }
+main button, main a { -webkit-tap-highlight-color: transparent; }
+main input:not([type=checkbox]):not([type=radio]), main textarea, main select {
+  border: 1px solid #dfe5f0; border-radius: 11px; background: #fff;
+  min-height: 42px; color: var(--mf-ink); transition: border-color .18s, box-shadow .18s;
+}
+main input:focus, main textarea:focus, main select:focus {
+  border-color: #8194ff !important; box-shadow: 0 0 0 4px rgba(79,109,245,.10) !important; outline: 0;
+}
+main label { color: #59677e; font-weight: 650; }
+
+/* Calendar and list polish */
+#monthView > div, #weekView > div, #listView > div { border-color: var(--mf-line) !important; border-radius: 18px !important; box-shadow: var(--mf-shadow); }
+#calGrid > *, #weekGrid > * { border-color: #edf0f6 !important; }
+#calGrid > *:hover { background: #f6f7ff; }
+#upcomingList a { border-radius: 10px; }
+#upcomingList a:hover { background: #f3f5ff !important; }
+
+/* Tables, badges, empty states */
+main table { border-collapse: separate; border-spacing: 0; }
+main th { color: #718097; font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; }
+main tr:hover td { background: #fafbff; }
+main .rounded-full { letter-spacing: .005em; }
+
+/* Dark theme: keep the current theme switch functional */
+html.dark body, html.dark body > div.flex.h-screen, html.dark main { background: #0d1422 !important; color: #e8edf7; }
+html.dark aside.w-60 { background: #111b2c !important; border-color: rgba(255,255,255,.07) !important; }
+html.dark aside > div:first-child, html.dark aside > div:last-child { border-color: rgba(255,255,255,.07) !important; }
+html.dark aside > div:last-child > div:last-child { background: #18243a !important; border-color: rgba(255,255,255,.07); }
+html.dark aside p[style*="color:#0D1117"] { color: #e8edf7 !important; }
+html.dark .nav-link { color: #9aa9c1 !important; }
+html.dark .nav-link:hover, html.dark .nav-link.active { background: rgba(104,128,255,.13) !important; color: #aab8ff !important; }
+html.dark main .sticky.top-0 { background: rgba(17,27,44,.9) !important; border-color: rgba(255,255,255,.07) !important; }
+html.dark main .sticky.top-0 h1, html.dark main .text-slate-900 { color: #e8edf7 !important; }
+html.dark main .bg-white.rounded-2xl.border, html.dark main .bg-white.rounded-xl.border,
+html.dark main .card, html.dark main .stat-card { background: #141f32 !important; border-color: rgba(255,255,255,.08) !important; box-shadow: none; }
+html.dark main .text-slate-500, html.dark main .text-slate-400 { color: #94a3b8 !important; }
+html.dark main input:not([type=checkbox]):not([type=radio]), html.dark main textarea, html.dark main select { background: #101a2b; border-color: #2a3850; color: #e8edf7; }
+html.dark #monthView > div, html.dark #weekView > div, html.dark #listView > div { background: #141f32; border-color: rgba(255,255,255,.08) !important; }
+html.dark #calGrid > *, html.dark #weekGrid > * { border-color: rgba(255,255,255,.06) !important; }
+
+/* Tablet and mobile: compact icon rail, retain every navigation destination */
+@media (max-width: 900px) {
+  aside.w-60 { width: 76px !important; min-width: 76px; padding: 8px 5px; }
+  aside.w-60 > div:first-child { justify-content: center; padding: 13px 5px !important; }
+  aside .sidebar-logo-text, aside .sidebar-section-label, aside nav a:not(.new-meeting-btn) { font-size: 0 !important; }
+  aside nav { padding: 10px 3px !important; }
+  aside .nav-link { justify-content: center; padding: 11px 5px !important; }
+  aside .nav-link .msymbol { font-size: 22px !important; }
+  aside .new-meeting-btn { font-size: 0 !important; padding: 12px 5px; }
+  aside .new-meeting-btn .msymbol { font-size: 22px !important; }
+  aside > div:last-child > div:first-child, aside > div:last-child > div:last-child > div { display: none !important; }
+  aside > div:last-child > div:last-child { justify-content: center; padding: 7px !important; }
+  aside > div:last-child > div:last-child img, aside > div:last-child > div:last-child > div:first-child { margin: auto; }
+  aside > div:last-child > div:last-child button { display: none; }
+  main .p-8.space-y-8 { padding: 20px !important; }
+  main .sticky.top-0 { padding: 15px 18px !important; }
+}
+@media (max-width: 560px) {
+  aside.w-60 { width: 58px !important; min-width: 58px; }
+  aside .nav-link .msymbol { font-size: 20px !important; }
+  main .p-8.space-y-8 { padding: 14px !important; }
+  main .sticky.top-0 { padding: 12px 14px !important; }
+  main .grid.grid-cols-2.lg\:grid-cols-4 { gap: 10px !important; }
+  main .grid.grid-cols-2.lg\:grid-cols-4 > div { padding: 13px !important; min-height: 122px; }
+  main .grid.grid-cols-2.lg\:grid-cols-4 .text-3xl { font-size: 1.55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
