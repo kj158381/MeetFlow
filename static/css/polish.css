@@ -318,3 +318,176 @@ html.dark main:has(#calGrid) #miniTitle { color:#e5ebf6 !important; }
   main:has(#calGrid) #calGrid > div > span:first-child { width:24px; height:24px; font-size:.7rem; }
   main:has(#calGrid) #calGrid > div a, main:has(#calGrid) #calGrid > div > div > div { padding:4px !important; font-size:.57rem !important; }
 }
+
+
+/* ── Advanced workspace UI refresh: Dashboard, Join, Settings,
+      New Meeting, Notes and Contacts ─────────────────────────── */
+main:has(.max-w-7xl) { background:#f5f7fc !important; }
+main:has(.max-w-7xl) > .flex-1.overflow-y-auto > .sticky.top-0 {
+  padding:22px 30px !important; background:rgba(255,255,255,.94) !important;
+  border-color:#e7ebf3 !important; box-shadow:0 5px 20px rgba(28,43,75,.035);
+}
+main:has(.max-w-7xl) > .flex-1.overflow-y-auto > .sticky.top-0 h1 { font-size:1.45rem !important; letter-spacing:-.045em; }
+main:has(.max-w-7xl) > .flex-1.overflow-y-auto > .max-w-7xl { padding:30px !important; }
+main:has(.max-w-7xl) .max-w-7xl .grid > div.bg-white {
+  border:1px solid #e6eaf2 !important; border-radius:18px !important;
+  box-shadow:0 7px 24px rgba(29,45,80,.045); transition:transform .2s,box-shadow .2s;
+}
+main:has(.max-w-7xl) .max-w-7xl .grid > div.bg-white:hover { transform:translateY(-2px); box-shadow:0 14px 32px rgba(29,45,80,.085); }
+main:has(.max-w-7xl) .max-w-7xl .grid > div.bg-white > .flex.items-center.justify-between.mb-4 { margin-bottom:20px; }
+main:has(.max-w-7xl) .max-w-7xl .grid > div.bg-white p.font-display { font-size:2rem; letter-spacing:-.06em; }
+main:has(.max-w-7xl) .max-w-7xl .grid > div.bg-white .rounded-xl { border-radius:12px; }
+main:has(.max-w-7xl) .max-w-7xl .grid.grid-cols-2.sm\:grid-cols-4 > div { border-radius:14px !important; padding:14px !important; }
+main:has(.max-w-7xl) .max-w-7xl .grid.grid-cols-1.lg\:grid-cols-2 > div { padding:22px !important; }
+main:has(.max-w-7xl) .max-w-7xl .grid.grid-cols-1.lg\:grid-cols-2 h2 { font-size:1rem; letter-spacing:-.02em; }
+main:has(.max-w-7xl) .max-w-7xl .grid.grid-cols-1.lg\:grid-cols-2 .group { border:1px solid transparent; padding:12px !important; border-radius:13px; }
+main:has(.max-w-7xl) .max-w-7xl .grid.grid-cols-1.lg\:grid-cols-2 .group:hover { background:#f7f8ff !important; border-color:#e9edff; }
+main:has(.max-w-7xl) .max-w-7xl .grid.grid-cols-1.lg\:grid-cols-2 .bg-gradient-to-r { border-radius:14px; }
+main:has(.max-w-7xl) .max-w-7xl a.bg-primary { border-radius:11px !important; }
+
+/* Join meeting */
+main:has(.jp-page) { background:#f4f6fb !important; }
+main:has(.jp-page) .jp-page {
+  align-items:center !important; padding:42px 22px 54px !important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(91,117,255,.09),transparent 55%),#f4f6fb !important;
+}
+main:has(.jp-page) .jp-wrap { max-width:650px !important; }
+main:has(.jp-page) .jp-icon { width:62px;height:62px;border-radius:19px;background:linear-gradient(145deg,#6682ff,#4059df);box-shadow:0 12px 28px rgba(79,109,245,.25); }
+main:has(.jp-page) .jp-title { font-size:2.15rem; letter-spacing:-.055em; }
+main:has(.jp-page) .jp-card { border:1px solid #e5eaf3; border-radius:22px; padding:28px; box-shadow:0 16px 48px rgba(27,43,78,.075); }
+main:has(.jp-page) .stat-cell { border-radius:15px; border-color:#e5eaf3; box-shadow:0 5px 16px rgba(27,43,78,.035); }
+main:has(.jp-page) .jp-input { min-height:56px; border-radius:14px; background:#f8f9fc; }
+main:has(.jp-page) .jp-btn { min-height:54px; border-radius:14px; background:linear-gradient(135deg,#607bff,#405ce7); }
+main:has(.jp-page) .quick-card { border-radius:15px; background:#f8f9fc; }
+html.dark main:has(.jp-page) .jp-page { background:radial-gradient(ellipse at 50% 0%,rgba(91,117,255,.12),transparent 55%),#0d1422 !important; }
+html.dark main:has(.jp-page) .jp-card, html.dark main:has(.jp-page) .stat-cell { background:#141f32; border-color:rgba(255,255,255,.08); }
+html.dark main:has(.jp-page) .jp-input, html.dark main:has(.jp-page) .quick-card { background:#101a2b; border-color:#2a3850; color:#e8edf7; }
+
+/* Settings */
+main:has(#settings-form) { background:#f5f7fc !important; }
+main:has(#settings-form) > .flex-1.overflow-y-auto > .bg-white.sticky {
+  padding:20px 30px !important; background:rgba(255,255,255,.94) !important;
+  border-color:#e7ebf3 !important; box-shadow:0 5px 20px rgba(28,43,75,.035);
+}
+main:has(#settings-form) > .flex-1.overflow-y-auto > .bg-white.sticky h1 { font-size:1.4rem !important; letter-spacing:-.04em; }
+main:has(#settings-form) #settings-form > div { max-width:1180px !important; padding:28px 30px !important; gap:24px !important; }
+main:has(#settings-form) #settings-form nav {
+  border:1px solid #e6eaf2 !important; border-radius:17px !important; padding:10px !important;
+  box-shadow:0 7px 24px rgba(29,45,80,.045); background:#fff !important;
+}
+main:has(#settings-form) #settings-form .tab-btn { min-height:43px; border-radius:11px !important; padding:10px 12px !important; font-weight:600; }
+main:has(#settings-form) #settings-form .tab-btn:hover { background:#f3f5ff !important; color:#4f63df !important; }
+main:has(#settings-form) #settings-form .tab-btn.bg-primary\/10 { background:#eef1ff !important; color:#4f63df !important; box-shadow:inset 3px 0 #607bff; }
+main:has(#settings-form) #settings-form .tab-panel > .bg-white,
+main:has(#settings-form) #settings-form .tab-panel .bg-white.rounded-2xl {
+  border:1px solid #e6eaf2 !important; border-radius:18px !important;
+  box-shadow:0 8px 26px rgba(29,45,80,.045); padding:26px !important;
+}
+main:has(#settings-form) #settings-form .tab-panel h2 { font-size:1.02rem; letter-spacing:-.025em; }
+main:has(#settings-form) #settings-form input:not([type=checkbox]):not([type=radio]):not([type=file]),
+main:has(#settings-form) #settings-form select, main:has(#settings-form) #settings-form textarea {
+  min-height:45px; border:1px solid #dfe5f0 !important; border-radius:11px !important; background:#fbfcfe !important;
+}
+main:has(#settings-form) #settings-form input:focus, main:has(#settings-form) #settings-form select:focus,
+main:has(#settings-form) #settings-form textarea:focus { background:#fff !important; border-color:#8294ff !important; box-shadow:0 0 0 4px rgba(79,109,245,.1) !important; }
+main:has(#settings-form) #save-btn { min-height:43px; border-radius:12px !important; background:linear-gradient(135deg,#607bff,#405ce7) !important; }
+html.dark main:has(#settings-form) { background:#0d1422 !important; }
+html.dark main:has(#settings-form) > .flex-1.overflow-y-auto > .bg-white.sticky { background:#111b2c !important; border-color:rgba(255,255,255,.08) !important; }
+html.dark main:has(#settings-form) #settings-form nav, html.dark main:has(#settings-form) #settings-form .tab-panel > .bg-white,
+html.dark main:has(#settings-form) #settings-form .tab-panel .bg-white.rounded-2xl { background:#141f32 !important; border-color:rgba(255,255,255,.08) !important; }
+html.dark main:has(#settings-form) #settings-form input:not([type=checkbox]):not([type=radio]):not([type=file]),
+html.dark main:has(#settings-form) #settings-form select, html.dark main:has(#settings-form) #settings-form textarea { background:#101a2b !important; border-color:#2a3850 !important; color:#e8edf7 !important; }
+
+/* New meeting */
+main:has(#participantChips) { background:#f5f7fc !important; }
+main:has(#participantChips) > .flex-1.overflow-y-auto > .sticky.top-0 {
+  padding:22px 30px !important; background:rgba(255,255,255,.94) !important;
+  border-color:#e7ebf3 !important; box-shadow:0 5px 20px rgba(28,43,75,.035);
+}
+main:has(#participantChips) > .flex-1.overflow-y-auto > .sticky.top-0 h1 { font-size:1.4rem !important; letter-spacing:-.04em; }
+main:has(#participantChips) > .flex-1.overflow-y-auto > .p-8 { max-width:920px !important; margin:0 auto; padding:30px !important; }
+main:has(#participantChips) form > .bg-white {
+  padding:28px !important; border:1px solid #e5eaf2 !important; border-radius:20px !important;
+  box-shadow:0 10px 32px rgba(29,45,80,.055);
+}
+main:has(#participantChips) form label { font-size:.78rem !important; color:#45536b !important; margin-bottom:9px !important; }
+main:has(#participantChips) form input:not([type=hidden]), main:has(#participantChips) form select {
+  min-height:48px; border:1px solid #dfe5f0 !important; border-radius:12px !important; background:#fbfcfe !important;
+}
+main:has(#participantChips) #participantChips { min-height:54px; border:1px solid #dfe5f0 !important; border-radius:13px !important; background:#f8f9fc !important; }
+main:has(#participantChips) form input:focus, main:has(#participantChips) form select:focus { border-color:#8294ff !important; box-shadow:0 0 0 4px rgba(79,109,245,.1) !important; }
+main:has(#participantChips) form > .flex.items-start { border-radius:16px !important; padding:20px !important; background:linear-gradient(120deg,#eef2ff,#f7f8ff) !important; border-color:#dfe5ff !important; }
+main:has(#participantChips) form > .flex.gap-4 a, main:has(#participantChips) form > .flex.gap-4 button { min-height:49px; border-radius:12px !important; }
+main:has(#participantChips) form > .flex.gap-4 button { background:linear-gradient(135deg,#607bff,#405ce7) !important; }
+html.dark main:has(#participantChips) { background:#0d1422 !important; }
+html.dark main:has(#participantChips) > .flex-1.overflow-y-auto > .sticky.top-0 { background:#111b2c !important; border-color:rgba(255,255,255,.08) !important; }
+html.dark main:has(#participantChips) form > .bg-white { background:#141f32 !important; border-color:rgba(255,255,255,.08) !important; }
+html.dark main:has(#participantChips) form input:not([type=hidden]), html.dark main:has(#participantChips) form select,
+html.dark main:has(#participantChips) #participantChips { background:#101a2b !important; border-color:#2a3850 !important; color:#e8edf7 !important; }
+html.dark main:has(#participantChips) form > .flex.items-start { background:#18243a !important; border-color:#2a3850 !important; }
+
+/* Meeting notes */
+main:has(#noteModal) { background:#f5f7fc !important; }
+main:has(#noteModal) > .flex-1.overflow-y-auto > .sticky.top-0 {
+  padding:22px 30px !important; background:rgba(255,255,255,.94) !important;
+  border-color:#e7ebf3 !important; box-shadow:0 5px 20px rgba(28,43,75,.035);
+}
+main:has(#noteModal) > .flex-1.overflow-y-auto > .sticky.top-0 h1 { font-size:1.4rem !important; letter-spacing:-.04em; }
+main:has(#noteModal) > .flex-1.overflow-y-auto > .p-8 { max-width:1120px; margin:0 auto; padding:30px !important; }
+main:has(#noteModal) > .flex-1.overflow-y-auto > .p-8 > .space-y-4 > div {
+  padding:24px !important; border:1px solid #e6eaf2 !important; border-radius:18px !important;
+  box-shadow:0 7px 24px rgba(29,45,80,.045); transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+main:has(#noteModal) > .flex-1.overflow-y-auto > .p-8 > .space-y-4 > div:hover {
+  transform:translateY(-2px); border-color:#d7defb !important; box-shadow:0 14px 32px rgba(29,45,80,.085);
+}
+main:has(#noteModal) #noteModal > div { border:1px solid #e5eaf2; border-radius:22px !important; overflow:hidden; }
+main:has(#noteModal) #noteModal > div > div:first-child, main:has(#noteModal) #noteModal > div > div:last-child { background:#fbfcff; }
+html.dark main:has(#noteModal) { background:#0d1422 !important; }
+html.dark main:has(#noteModal) > .flex-1.overflow-y-auto > .sticky.top-0 { background:#111b2c !important; border-color:rgba(255,255,255,.08) !important; }
+html.dark main:has(#noteModal) > .flex-1.overflow-y-auto > .p-8 > .space-y-4 > div { background:#141f32 !important; border-color:rgba(255,255,255,.08) !important; }
+html.dark main:has(#noteModal) #noteModal > div { background:#141f32 !important; border-color:rgba(255,255,255,.08); }
+html.dark main:has(#noteModal) #noteModal > div > div:first-child, html.dark main:has(#noteModal) #noteModal > div > div:last-child { background:#18243a !important; border-color:rgba(255,255,255,.08) !important; }
+
+/* Contacts */
+main:has(#contactCount) { background:#f5f7fc !important; }
+main:has(#contactCount) > .flex-1.overflow-y-auto > .sticky.top-0 {
+  padding:20px 30px !important; background:rgba(255,255,255,.94) !important;
+  border-color:#e7ebf3 !important; box-shadow:0 5px 20px rgba(28,43,75,.035);
+}
+main:has(#contactCount) > .flex-1.overflow-y-auto > .sticky.top-0 h1 { font-size:1.4rem !important; letter-spacing:-.04em; }
+main:has(#contactCount) > .flex-1.overflow-y-auto > .p-8 { max-width:1400px; margin:0 auto; padding:28px 30px !important; }
+main:has(#contactCount) > .flex-1.overflow-y-auto > .p-8 > .grid:first-child > div {
+  padding:17px !important; border-radius:16px !important; border-color:#e5eaf2 !important;
+  box-shadow:0 6px 20px rgba(29,45,80,.04);
+}
+main:has(#contactCount) #searchInput, main:has(#contactCount) #filterSource {
+  min-height:47px; border:1px solid #dfe5f0 !important; border-radius:12px !important; background:#fff !important;
+}
+main:has(#contactCount) #contactsGrid .contact-card {
+  padding:20px !important; border:1px solid #e5eaf2 !important; border-radius:18px !important;
+  box-shadow:0 6px 22px rgba(29,45,80,.04); transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+main:has(#contactCount) #contactsGrid .contact-card:hover {
+  transform:translateY(-3px); border-color:#d7defb !important; box-shadow:0 16px 34px rgba(29,45,80,.09) !important;
+}
+main:has(#contactCount) #contactsGrid .contact-card > .flex.items-start > div:first-child { border-radius:14px !important; box-shadow:0 4px 12px rgba(25,42,80,.10); }
+main:has(#contactCount) #contactsGrid .contact-card > .flex.items-center.gap-2 a,
+main:has(#contactCount) #contactsGrid .contact-card > .flex.items-center.gap-2 button { border-radius:10px !important; min-height:36px; }
+main:has(#contactCount) button[onclick="openContactModal()"] { min-height:41px; border-radius:12px !important; background:linear-gradient(135deg,#607bff,#405ce7) !important; }
+html.dark main:has(#contactCount) { background:#0d1422 !important; }
+html.dark main:has(#contactCount) > .flex-1.overflow-y-auto > .sticky.top-0 { background:#111b2c !important; border-color:rgba(255,255,255,.08) !important; }
+html.dark main:has(#contactCount) > .flex-1.overflow-y-auto > .p-8 > .grid:first-child > div,
+html.dark main:has(#contactCount) #contactsGrid .contact-card { background:#141f32 !important; border-color:rgba(255,255,255,.08) !important; }
+html.dark main:has(#contactCount) #searchInput, html.dark main:has(#contactCount) #filterSource { background:#101a2b !important; border-color:#2a3850 !important; color:#e8edf7 !important; }
+
+@media(max-width:768px) {
+  main:has(.max-w-7xl) > .flex-1.overflow-y-auto > .max-w-7xl,
+  main:has(#settings-form) #settings-form > div,
+  main:has(#participantChips) > .flex-1.overflow-y-auto > .p-8,
+  main:has(#noteModal) > .flex-1.overflow-y-auto > .p-8,
+  main:has(#contactCount) > .flex-1.overflow-y-auto > .p-8 { padding:16px !important; }
+  main:has(#settings-form) #settings-form > div { display:block !important; }
+  main:has(#settings-form) #settings-form nav { position:static !important; margin-bottom:16px; }
+  main:has(#participantChips) form > .bg-white { padding:18px !important; }
+}
