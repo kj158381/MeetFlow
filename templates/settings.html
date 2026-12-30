@@ -778,7 +778,7 @@ document.addEventListener('DOMContentLoaded', () => {
     radio.addEventListener('change', function() {
       const t = this.value;
       localStorage.setItem('meetflow_theme', t);
-      if (t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      if (t === 'dark' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.classList.add('dark');
       } else {
         document.documentElement.classList.remove('dark');
