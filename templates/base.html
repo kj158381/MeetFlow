@@ -8,7 +8,7 @@
     <script>
     (function() {
         const theme = localStorage.getItem('meetflow_theme') || '{{ settings.theme if settings is defined else "light" }}';
-        if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        if (theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
         } else {
             document.documentElement.classList.remove('dark');
@@ -111,7 +111,7 @@
 {% block full_page %}
 <div class="flex h-screen overflow-hidden">
     <!-- Sidebar -->
-    <aside class="w-60 flex flex-col shrink-0">
+    <aside class="w-60 flex flex-col shrink-0{% if settings and settings.sidebar_compact %} sidebar-compact{% endif %}">
         <!-- Logo -->
         <div class="p-4 flex items-center gap-2.5" style="border-bottom:1px solid #E3E8EF">
             <div class="size-8 rounded-[10px] flex items-center justify-center flex-shrink-0" style="background:#006BFF;box-shadow:0 4px 14px rgba(0,107,255,.25)">
@@ -293,7 +293,7 @@
 <script>
 (function() {
   const theme = localStorage.getItem('meetflow_theme') || 'light';
-  if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  if (theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
     document.documentElement.classList.add('dark');
   }
 })();
