@@ -495,7 +495,7 @@ html.dark main:has(#contactCount) #searchInput, html.dark main:has(#contactCount
 
 /* MeetFlow live room — immersive meeting workspace refresh */
 :root{--room-bg:#070b14;--room-panel:#101827;--room-line:rgba(148,163,184,.13);--room-accent:#6d83ff}
-body{background:radial-gradient(ellipse at 35% -15%,rgba(73,101,255,.17),transparent 42%),#070b14!important}
+body:has(#localTile){background:radial-gradient(ellipse at 35% -15%,rgba(73,101,255,.17),transparent 42%),#070b14!important}
 body>header{height:68px!important;padding-inline:26px!important;background:rgba(8,13,24,.88)!important;border-bottom:1px solid var(--room-line)!important;box-shadow:0 8px 30px rgba(0,0,0,.14)}
 body>header>div:first-child>div:first-child{width:40px!important;height:40px!important;border-radius:13px!important;box-shadow:0 7px 22px rgba(19,91,236,.28)}
 body>header p.font-semibold{font-family:'Space Grotesk',sans-serif;font-size:15px!important;letter-spacing:-.025em}
@@ -539,7 +539,7 @@ aside.flex.flex-col.shrink-0>div:first-child{padding:14px!important;border-botto
  #localTile,#remoteTile{min-height:160px!important}
 }
 @media(max-width:680px){
- body{height:100dvh!important}
+ body:has(#localTile){height:100dvh!important}
  body>header{height:auto!important;min-height:62px;padding:10px 13px!important;gap:8px}
  body>header>div:first-child{min-width:0;gap:9px!important}
  body>header>div:first-child>div:last-child{min-width:0}
