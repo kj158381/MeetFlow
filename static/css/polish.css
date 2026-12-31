@@ -584,3 +584,31 @@ html:not(.dark) body { color:#172033; }
 @media(max-width:767px) {
   aside.sidebar-compact { width:64px !important; min-width:64px !important; }
 }
+
+
+/* Unified application shell theme: keep sidebar, account area and page canvas in sync. */
+html:not(.dark) body { background:#f5f7fc !important; color:#172033; }
+html:not(.dark) body > .flex.h-screen > aside,
+html:not(.dark) aside:not(.flex.flex-col.shrink-0) {
+  background:#fff !important; color:#172033 !important; border-color:#e3e8ef !important;
+}
+html:not(.dark) aside .sidebar-logo-text { color:#0d1117 !important; }
+html:not(.dark) aside .nav-link { color:#4a5568 !important; }
+html:not(.dark) aside .nav-link:hover { background:#f0f2f7 !important; color:#0d1117 !important; }
+html:not(.dark) aside .nav-link.active { background:rgba(0,107,255,.08) !important; color:#006bff !important; }
+html:not(.dark) aside [style*="background:#F5F7FA"] { background:#f5f7fa !important; }
+html:not(.dark) aside [style*="color:#0D1117"] { color:#0d1117 !important; }
+html.dark body { background:#0d1422 !important; color:#e8edf7 !important; }
+html.dark body > .flex.h-screen > aside {
+  background:#111b2c !important; color:#e8edf7 !important; border-right-color:rgba(255,255,255,.08) !important;
+}
+html.dark body > .flex.h-screen > aside > div { border-color:rgba(255,255,255,.08) !important; }
+html.dark body > .flex.h-screen > aside .sidebar-logo-text,
+html.dark body > .flex.h-screen > aside [style*="color:#0D1117"] { color:#e8edf7 !important; }
+html.dark body > .flex.h-screen > aside .nav-link { color:#aab7ca !important; }
+html.dark body > .flex.h-screen > aside .nav-link:hover { background:rgba(255,255,255,.07) !important; color:#fff !important; }
+html.dark body > .flex.h-screen > aside .nav-link.active { background:rgba(0,107,255,.18) !important; color:#8db7ff !important; }
+html.dark body > .flex.h-screen > aside [style*="background:#F5F7FA"] { background:#1b2940 !important; }
+html.dark body > .flex.h-screen > aside [style*="color:#0D1117"] { color:#e8edf7 !important; }
+html.dark body > .flex.h-screen > aside [style*="border-bottom:1px solid #E3E8EF"],
+html.dark body > .flex.h-screen > aside [style*="border-top:1px solid #E3E8EF"] { border-color:rgba(255,255,255,.08) !important; }
