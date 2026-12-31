@@ -1,0 +1,40 @@
+name: MeetFlow live browser smoke tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "35 2 * * *"
+
+jobs:
+  live-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      BASE_URL: https://meetflow-0b1t.onrender.com
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Wait for deployed app
+        run: |
+          for attempt in $(seq 1 45); do
+            if curl --fail --silent "$BASE_URL/health" | grep -q '"status":"ok"'; then
+              echo "MeetFlow health endpoint is ready."
+              exit 0
+            fi
+            echo "Waiting for MeetFlow deployment ($attempt/45)..."
+            sleep 10
+          done
+          echo "MeetFlow did not become healthy in time."
+          exit 1
+      - name: Run read-only browser checks
+        run: node tests/live-smoke.mjs
