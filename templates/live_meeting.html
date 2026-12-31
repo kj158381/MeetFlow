@@ -38,6 +38,63 @@ body{font-family:'DM Sans',sans-serif;background:#080e1a;color:#fff;overflow:hid
 @keyframes riseHand{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .raise-anim{animation:riseHand .7s ease infinite}
 
+
+/* MeetFlow Live Room — premium studio refresh */
+:root{--primary:#6578f5;--pd:#4659d7;--room-border:rgba(160,180,220,.13)}
+body{background:radial-gradient(ellipse at 48% -22%,rgba(83,105,245,.19),transparent 46%),#090f1d!important;color:#edf2ff!important}
+body>header{height:76px!important;padding:0 26px!important;background:rgba(10,16,30,.9)!important;border-bottom:1px solid var(--room-border)!important;backdrop-filter:blur(22px)!important}
+body>header>div:first-child{gap:14px!important}
+body>header>div:first-child>div:first-child{width:42px!important;height:42px!important;border-radius:14px!important;background:linear-gradient(145deg,#788aff,#4d5ee3)!important;box-shadow:0 8px 24px rgba(91,110,245,.28)}
+body>header p.font-semibold{font-family:'Space Grotesk',sans-serif;font-size:15px!important;letter-spacing:-.025em}
+#timer{color:#a7b4ca!important;font-size:11px!important}
+#participantCount{padding:4px 9px;border:1px solid var(--room-border);border-radius:99px;background:rgba(255,255,255,.045);color:#aab8d0!important}
+body>header button{border-radius:11px!important;min-height:38px;transition:transform .18s,filter .18s}
+body>header button:hover{transform:translateY(-1px);filter:brightness(1.13)}
+body>header button[onclick="endMeeting()"]{background:linear-gradient(135deg,#f05268,#d92e4b)!important;box-shadow:0 7px 20px rgba(217,46,75,.2)}
+body>div.flex.flex-1.min-h-0{gap:0!important}
+body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col{background:radial-gradient(ellipse at 48% 35%,rgba(38,55,95,.22),transparent 62%)}
+body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.grid{padding:26px!important;gap:18px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-content:center}
+#localTile,#remoteTile{min-height:250px!important;aspect-ratio:16/9;border:1px solid rgba(160,180,220,.17)!important;border-radius:24px!important;background:linear-gradient(145deg,#18243a,#0d1627)!important;box-shadow:0 22px 60px rgba(0,0,0,.24);transition:border-color .2s,transform .2s,box-shadow .2s}
+#localTile:hover,#remoteTile:hover{border-color:rgba(130,148,255,.48)!important;transform:translateY(-2px);box-shadow:0 28px 70px rgba(0,0,0,.3)}
+#localVideo,#remoteVideo{object-fit:cover;border-radius:23px}
+#videoOffBg{background:radial-gradient(circle at 50% 35%,#293b61,#101a2c)!important}
+#videoOffBg .size-14{width:72px!important;height:72px!important;border:1px solid rgba(255,255,255,.15);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+#localTile>div.absolute.bottom-3,#remoteNameTag{left:16px!important;bottom:16px!important;padding:9px 13px!important;border:1px solid rgba(255,255,255,.14);border-radius:12px!important;background:rgba(7,12,24,.72)!important;backdrop-filter:blur(16px);font-size:12px!important}
+#remoteWaiting .size-14{width:76px!important;height:76px!important;border-radius:25px!important;background:rgba(101,120,245,.12)!important;border:1px solid rgba(129,145,255,.2)}
+#remoteWaiting .ms{color:#9aa8ff!important}
+#remoteStatusText{color:#a7b4ca!important;font-size:13px!important}
+body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.shrink-0.flex.items-center.justify-center{min-height:112px;padding:16px 22px 20px!important;background:rgba(10,16,30,.92)!important;border-top:1px solid var(--room-border)!important;gap:13px!important;backdrop-filter:blur(18px)}
+.ctrl{width:54px!important;height:54px!important;border-radius:18px!important;border:1px solid rgba(160,180,220,.14)!important;background:linear-gradient(145deg,#1b2941,#121d31)!important;box-shadow:0 8px 20px rgba(0,0,0,.2);transition:transform .18s,background .18s,border-color .18s,box-shadow .18s}
+.ctrl:hover{transform:translateY(-3px);background:#263858!important;border-color:rgba(145,161,255,.4)!important;box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.ctrl-danger{background:linear-gradient(145deg,#ef5369,#ca2d48)!important;border-color:#fa7184!important}
+.ctrl-active{background:linear-gradient(145deg,#7185ff,#4e61df)!important;border-color:#9aa8ff!important;box-shadow:0 8px 24px rgba(88,108,240,.28)!important}
+.ctrl .ms{font-size:23px!important}
+#micLabel,#camLabel{font-size:10px!important;color:#9aa8c0!important;font-weight:600;letter-spacing:.02em}
+body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.shrink-0.flex.items-center.justify-center>div[style*="flex-direction:column"]{gap:7px!important}
+#transBtn{position:relative}
+#transDot{top:7px!important;right:7px!important;width:9px!important;height:9px!important}
+body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.shrink-0.flex.items-center.justify-center>button[onclick="saveNotes()"]{min-height:52px;padding:0 19px!important;border-radius:16px!important;background:linear-gradient(135deg,#7185ff,#4e61df)!important;box-shadow:0 8px 22px rgba(88,108,240,.24)!important}
+#langSel{min-height:38px;border-radius:10px!important}
+#moreMenu{background:#142139!important;border:1px solid var(--room-border)!important;border-radius:16px!important;box-shadow:0 20px 55px rgba(0,0,0,.45)!important;padding:5px}
+#moreMenu button{border-radius:10px!important;color:#bdc9dc!important}
+aside.flex.flex-col.shrink-0{width:380px!important;background:linear-gradient(180deg,rgba(17,27,46,.98),rgba(12,20,35,.98))!important;border-left:1px solid var(--room-border)!important;box-shadow:-18px 0 48px rgba(0,0,0,.16)}
+aside.flex.flex-col.shrink-0>div:first-child{padding:17px 15px!important;border-bottom:1px solid var(--room-border)!important}
+aside.flex.flex-col.shrink-0>div:first-child>div{padding:5px!important;background:rgba(255,255,255,.035)!important;border:1px solid rgba(160,180,220,.08)}
+.sidebar-tab{display:flex!important;align-items:center;justify-content:center;flex-direction:column;gap:6px!important;min-height:58px;padding:8px 5px!important;font-size:10px!important;letter-spacing:.01em;color:#8190aa!important;border-radius:12px!important}
+.sidebar-tab .ms{font-size:20px!important}
+.sidebar-tab.active{background:linear-gradient(145deg,rgba(105,124,255,.23),rgba(80,99,220,.1))!important;color:#e1e7ff!important;box-shadow:inset 0 0 0 1px rgba(132,148,255,.25),0 5px 15px rgba(0,0,0,.12)}
+.sidebar-tab:hover:not(.active){background:rgba(255,255,255,.055)!important;color:#dce5f7!important}
+.side-panel{padding:18px!important;gap:14px!important}
+.side-panel h3{letter-spacing:.08em!important}
+#pAI>div:first-child{border-radius:17px!important;padding:17px!important;background:linear-gradient(120deg,rgba(91,112,244,.17),rgba(42,63,105,.12))!important;border:1px solid rgba(120,140,255,.2)!important}
+#kpList>div:not(#kpEmpty),#summarySection,#pTrans>div,#pLive>div,#chatFeed>div{border-radius:15px!important}
+#transcriptInput,#transInp,#liveInput,#chatIn{border-radius:13px!important;background:#0e192b!important;border:1px solid rgba(160,180,220,.14)!important;color:#e7edfa!important}
+#transcriptInput:focus,#transInp:focus,#liveInput:focus,#chatIn:focus{border-color:#788aff!important;box-shadow:0 0 0 3px rgba(109,131,255,.14)!important}
+#inviteModal>div,#endModal>div{border-radius:24px!important;border-color:var(--room-border)!important;box-shadow:0 30px 90px rgba(0,0,0,.58)!important}
+.toast-notif{bottom:105px!important;border-radius:14px!important;background:rgba(16,26,44,.96)!important;border-color:var(--room-border)!important}
+@media(max-width:1100px){aside.flex.flex-col.shrink-0{width:330px!important}body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.grid{padding:18px!important;gap:12px!important}#localTile,#remoteTile{min-height:190px!important}}
+@media(max-width:760px){body{overflow:auto!important;height:100dvh!important}body>header{height:auto!important;min-height:66px;padding:10px 13px!important;gap:8px}body>header>div:first-child{min-width:0;gap:9px!important}body>header p.font-semibold{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}body>header>div:last-child{gap:5px!important}body>header button{padding:7px 9px!important;font-size:11px!important}body>div.flex.flex-1.min-h-0{flex-direction:column!important;overflow:auto!important}body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col{flex:none!important;min-height:56vh;overflow:visible!important}body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.grid{grid-template-columns:1fr!important;padding:12px!important;gap:12px!important;align-content:start}#localTile,#remoteTile{min-height:190px!important;aspect-ratio:16/9}body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.shrink-0.flex.items-center.justify-center{min-height:90px;gap:8px!important;padding:12px!important;flex-wrap:wrap}.ctrl{width:45px!important;height:45px!important;border-radius:15px!important}aside.flex.flex-col.shrink-0{width:100%!important;min-height:370px;max-height:none;border-left:0!important;border-top:1px solid var(--room-border)!important}.side-panel{min-height:300px}.sidebar-tab{min-height:52px!important}}
+@media(prefers-reduced-motion:reduce){#localTile,#remoteTile,.ctrl{transition:none!important}}
 </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden">
@@ -139,12 +196,12 @@ body{font-family:'DM Sans',sans-serif;background:#080e1a;color:#fff;overflow:hid
         </button>
         <span id="camLabel" style="font-size:9px;color:#64748b;font-weight:600">Camera</span>
       </div>
-      <button id="shareBtn" onclick="toggleShare()" class="ctrl ctrl-default" title="Share Screen"><span class="ms" id="shareIcon">present_to_all</span></button>
-      <button id="handBtn" onclick="toggleHand()" class="ctrl ctrl-default" title="Raise Hand"><span class="ms" id="handIcon">back_hand</span></button>
+      <button id="shareBtn" onclick="toggleShare()" class="ctrl ctrl-default" title="Share screen" aria-label="Share screen"><span class="ms" id="shareIcon">present_to_all</span></button>
+      <button id="handBtn" onclick="toggleHand()" class="ctrl ctrl-default" title="Raise hand" aria-label="Raise hand"><span class="ms" id="handIcon">back_hand</span></button>
       <div style="width:1px;height:32px;background:rgba(255,255,255,.08);margin:0 4px"></div>
       <!-- Translation toggle -->
       {% if not is_guest %}
-      <button id="transBtn" onclick="toggleTranslation()" class="ctrl ctrl-default" title="Live Translation">
+      <button id="transBtn" onclick="toggleTranslation()" class="ctrl ctrl-default" title="Live translation" aria-label="Live translation">
         <span class="ms" id="transIcon">translate</span>
         <span id="transDot" class="hidden" style="position:absolute;top:2px;right:2px;width:8px;height:8px;border-radius:50%;background:#3b82f6;border:2px solid #080e1a"></span>
       </button>
@@ -163,7 +220,7 @@ body{font-family:'DM Sans',sans-serif;background:#080e1a;color:#fff;overflow:hid
       <div style="width:1px;height:32px;background:rgba(255,255,255,.08);margin:0 4px"></div>
       {% endif %}
       <div class="relative">
-        <button id="moreBtn" onclick="document.getElementById('moreMenu').classList.toggle('hidden')" class="ctrl ctrl-default"><span class="ms">more_vert</span></button>
+        <button id="moreBtn" onclick="document.getElementById('moreMenu').classList.toggle('hidden')" class="ctrl ctrl-default" title="More options" aria-label="More options"><span class="ms">more_horiz</span></button>
         <div id="moreMenu" class="hidden absolute bottom-14 right-0 rounded-2xl overflow-hidden z-50" style="background:#111827;border:1px solid rgba(255,255,255,.1);box-shadow:0 8px 32px rgba(0,0,0,.6);min-width:190px">
           <button onclick="takeScreenshot();document.getElementById('moreMenu').classList.add('hidden')" class="w-full flex items-center gap-3 px-4 py-3 text-sm hover:bg-white/5 transition-colors" style="color:#94a3b8"><span class="ms" style="font-size:18px">screenshot</span>Screenshot</button>
           <button onclick="document.documentElement.requestFullscreen?.();document.getElementById('moreMenu').classList.add('hidden')" class="w-full flex items-center gap-3 px-4 py-3 text-sm hover:bg-white/5 transition-colors" style="color:#94a3b8"><span class="ms" style="font-size:18px">fullscreen</span>Fullscreen</button>
@@ -181,12 +238,12 @@ body{font-family:'DM Sans',sans-serif;background:#080e1a;color:#fff;overflow:hid
   <aside class="flex flex-col shrink-0" style="width:350px;background:#0d1320;border-left:1px solid rgba(255,255,255,.07)">
     <div class="shrink-0 p-2.5" style="border-bottom:1px solid rgba(255,255,255,.07)">
       <div class="flex gap-1 p-1 rounded-xl" style="background:rgba(255,255,255,.04)">
-        <button class="sidebar-tab active" id="tabAI" onclick="sideTab('ai')">🤖 AI</button>
-        <button class="sidebar-tab" id="tabLive" onclick="sideTab('live')">📝 Live</button>
+        <button class="sidebar-tab active" id="tabAI" onclick="sideTab('ai')"><span class="ms msf">auto_awesome</span><span>AI Assistant</span></button>
+        <button class="sidebar-tab" id="tabLive" onclick="sideTab('live')"><span class="ms">graphic_eq</span><span>Transcript</span></button>
         {% if not is_guest %}
-        <button class="sidebar-tab" id="tabTrans" onclick="sideTab('trans')">🌐 Translate</button>
+        <button class="sidebar-tab" id="tabTrans" onclick="sideTab('trans')"><span class="ms">translate</span><span>Translate</span></button>
         {% endif %}
-        <button class="sidebar-tab" id="tabChat" onclick="sideTab('chat')">💬 Chat</button>
+        <button class="sidebar-tab" id="tabChat" onclick="sideTab('chat')"><span class="ms">forum</span><span>Chat</span></button>
       </div>
     </div>
 
