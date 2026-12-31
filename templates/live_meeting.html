@@ -235,6 +235,75 @@ aside.flex.flex-col.shrink-0>div:first-child>div{padding:4px!important;backgroun
  aside.flex.flex-col.shrink-0{width:100%!important}
 }
 
+
+/* Footer control bar alignment fix */
+body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.shrink-0.flex.items-center.justify-center{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  min-height:106px!important;
+  padding:12px 18px!important;
+  box-sizing:border-box!important;
+}
+body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.shrink-0.flex.items-center.justify-center>div[style*="flex-direction:column"]{
+  display:flex!important;flex:0 0 54px!important;
+  width:54px!important;height:76px!important;
+  align-items:center!important;justify-content:center!important;
+  gap:6px!important;margin:0!important;
+}
+body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.shrink-0.flex.items-center.justify-center .ctrl{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 48px!important;width:48px!important;height:48px!important;
+  min-width:48px!important;min-height:48px!important;padding:0!important;
+  line-height:1!important;box-sizing:border-box!important;
+}
+body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.shrink-0.flex.items-center.justify-center .ctrl .ms{
+  display:block!important;line-height:1!important;margin:0!important;
+}
+#micLabel,#camLabel{
+  display:block!important;height:14px!important;line-height:14px!important;
+  margin:0!important;text-align:center!important;white-space:nowrap!important;
+}
+body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.shrink-0.flex.items-center.justify-center>div[style*="width:1px"]{
+  flex:0 0 1px!important;height:34px!important;margin:0 2px!important;
+}
+#langSel{
+  flex:0 1 112px!important;width:112px!important;min-width:92px!important;
+  height:40px!important;margin:0!important;padding:0 8px!important;
+  align-self:center!important;box-sizing:border-box!important;
+}
+body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.shrink-0.flex.items-center.justify-center>button[onclick="saveNotes()"]{
+  display:inline-flex!important;flex:0 0 auto!important;
+  align-items:center!important;justify-content:center!important;
+  gap:8px!important;height:48px!important;min-height:48px!important;
+  margin:0!important;padding:0 14px!important;white-space:nowrap!important;
+  box-sizing:border-box!important;
+}
+body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.shrink-0.flex.items-center.justify-center>.relative{
+  display:flex!important;flex:0 0 48px!important;
+  width:48px!important;height:48px!important;align-items:center!important;
+  justify-content:center!important;margin:0!important;
+}
+#transBtn{position:relative!important}
+@media(max-width:900px){
+ body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.shrink-0.flex.items-center.justify-center{
+   flex-wrap:wrap!important;row-gap:10px!important;
+   min-height:0!important;padding:14px 12px!important;
+ }
+}
+@media(max-width:760px){
+ body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.shrink-0.flex.items-center.justify-center{
+   justify-content:center!important;gap:10px!important;
+ }
+ body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.shrink-0.flex.items-center.justify-center>div[style*="width:1px"]{
+   display:none!important;
+ }
+ #langSel{flex:0 1 105px!important}
+}
+
 </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden">
