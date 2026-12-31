@@ -113,6 +113,41 @@ aside.flex.flex-col.shrink-0>div:first-child>div{padding:5px!important;backgroun
 @media (min-width:761px) and (max-height:760px){
   #localTile,#remoteTile{min-height:300px!important}
 }
+
+/* Final desktop video alignment: two equal, level participant panels */
+@media (min-width:761px){
+  body{height:100dvh!important;min-height:560px!important}
+  body>div.flex.flex-1.min-h-0{
+    display:flex!important;flex-direction:row!important;align-items:stretch!important;
+    min-height:0!important;height:calc(100dvh - 76px)!important;
+  }
+  body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col{
+    flex:1 1 0!important;min-width:0!important;min-height:0!important;
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  }
+  body>div.flex.flex-1.min-h-0>div.flex-1.flex.flex-col>div.grid{
+    flex:1 1 0!important;width:100%!important;min-width:0!important;min-height:0!important;
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:minmax(0,1fr)!important;align-content:stretch!important;
+    align-items:stretch!important;justify-items:stretch!important;
+    gap:20px!important;padding:24px!important;box-sizing:border-box!important;
+  }
+  #localTile,#remoteTile{
+    position:relative!important;display:flex!important;align-items:center!important;
+    justify-content:center!important;width:100%!important;height:100%!important;
+    min-width:0!important;min-height:0!important;max-width:none!important;
+    aspect-ratio:auto!important;align-self:stretch!important;justify-self:stretch!important;
+    overflow:hidden!important;box-sizing:border-box!important;
+  }
+  #localVideo,#remoteVideo{
+    position:absolute!important;inset:0!important;display:block;
+    width:100%!important;height:100%!important;max-width:none!important;
+    object-fit:cover!important;border-radius:inherit!important;
+  }
+  #remoteWaiting{position:relative!important;z-index:1}
+  #localTile>div.absolute,#remoteTile>div.absolute{z-index:2}
+}
+
 </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden">
