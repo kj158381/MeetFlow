@@ -5,17 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}"/>
     <title>{% block title %}MeetFlow{% endblock %}</title>
-    <script>
-    (function() {
-        const theme = localStorage.getItem('meetflow_theme') || '{{ settings.theme if settings is defined else "light" }}';
-        if (theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-        if (theme) localStorage.setItem('meetflow_theme', theme);
-    })();
-    </script>
+<script>
+(function () {
+  const key = 'meetflow_theme';
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  function applyTheme() {
+    const choice = localStorage.getItem(key) || '{{ settings.theme if settings is defined else "light" }}' || 'light';
+    const dark = choice === 'dark' || (choice === 'auto' && media.matches);
+    document.documentElement.classList.toggle('dark', dark);
+    document.documentElement.dataset.theme = choice;
+  }
+  applyTheme();
+  if (media.addEventListener) media.addEventListener('change', () => {
+    if ((localStorage.getItem(key) || 'light') === 'auto') applyTheme();
+  });
+  window.addEventListener('storage', event => { if (event.key === key) applyTheme(); });
+})();
+</script>ipt>
     <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
