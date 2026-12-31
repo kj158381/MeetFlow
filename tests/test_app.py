@@ -11,6 +11,7 @@ def app():
         "SECRET_KEY": "meetflow-test-secret",
         "SQLALCHEMY_DATABASE_URI": "sqlite://",
         "SQLALCHEMY_TRACK_MODIFICATIONS": False,
+        "SQLALCHEMY_ENGINE_OPTIONS": {},
     })
     with application.app_context():
         db.drop_all()
