@@ -763,7 +763,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (themeInput) {
       const themeVal = themeInput.value;
       localStorage.setItem('meetflow_theme', themeVal);
-      if (themeVal === 'dark' || (themeVal === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      if (themeVal === 'dark' || (themeVal === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.classList.add('dark');
       } else {
         document.documentElement.classList.remove('dark');
