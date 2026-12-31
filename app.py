@@ -23,7 +23,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 
-def create_app():
+def create_app(test_config=None):
     app = Flask(__name__)
     app.secret_key = Config.SECRET_KEY
     app.config.update(
@@ -39,6 +39,9 @@ def create_app():
             "pool_timeout": 30,
         },
     )
+    if test_config:
+        app.config.update(test_config)
+        app.secret_key = app.config.get("SECRET_KEY", app.secret_key)
     os.makedirs(os.path.dirname(Config.DATABASE), exist_ok=True)
     os.makedirs(Config.UPLOAD_FOLDER, exist_ok=True)
     db.init_app(app)
