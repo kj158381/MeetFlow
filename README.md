@@ -1,5 +1,14 @@
 # 🚀 Meeting Automation — Production-Ready Web App
 
+## Project overview
+
+A meeting-management and automation application for scheduling, collaboration, meeting notes, AI summaries, multilingual translation, tasks, and Google service integrations.
+
+- **Technology stack:** Flask, SQLAlchemy, Firebase Authentication, Google APIs, Gemini AI, JavaScript
+- **Live application:** https://meetflow-0b1t.onrender.com/
+- **Repository:** https://github.com/kj158381/MeetFlow
+
+
 A full-featured meeting management platform built with **Flask**, **SQLAlchemy**, **Firebase Auth**, **Google APIs**, and **Gemini AI**.
 
 ---
